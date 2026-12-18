@@ -1,0 +1,23 @@
+{
+  "id": "05-timezone-lock",
+  "note": "Synthetic. Remote but limited to time zones, contract, hourly rate.",
+  "text": "Contract: Next.js + AI Engineer (6 months, remote)\n\nFernway is adding AI features to its travel planning app. We need a contractor who can build with Next.js, TypeScript and the Vercel AI SDK, store embeddings in PostgreSQL with pgvector, and write evals for what they ship.\n\nRate: $45-60/hour depending on experience.\nTime zones: must overlap at least 4 hours with CET, so we hire from UTC-1 to UTC+4 only.\nSeniority: mid-level or above, 3+ years.\n\nApply with a link to an AI feature you shipped.",
+  "expected": {
+    "title": "Next.js + AI Engineer",
+    "company": "Fernway",
+    "seniority": "mid",
+    "remote": "region-locked",
+    "regions": [
+      "UTC-1 to UTC+4"
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Vercel AI SDK",
+      "PostgreSQL",
+      "pgvector"
+    ],
+    "salary": "$45-60/hour",
+    "redFlags": []
+  }
+}

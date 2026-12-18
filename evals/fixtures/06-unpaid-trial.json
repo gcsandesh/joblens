@@ -1,0 +1,20 @@
+{
+  "id": "06-unpaid-trial",
+  "note": "Synthetic. Vague post with an unpaid test project, onsite unclear.",
+  "text": "We are a startup in stealth looking for a rockstar developer to build our MVP!! Must know JavaScript and be passionate.\n\nStep one is a test project: build our full booking flow (frontend, backend and admin panel) in one week. The test project is unpaid, but the best candidate gets equity.\n\nLocation and salary to be discussed after the test. Send your portfolio and availability today, spots are limited.",
+  "expected": {
+    "title": "Developer",
+    "company": null,
+    "seniority": "unclear",
+    "remote": "unclear",
+    "regions": [],
+    "stack": [
+      "JavaScript"
+    ],
+    "salary": null,
+    "redFlags": [
+      "Unpaid one week test project",
+      "No salary or location stated"
+    ]
+  }
+}

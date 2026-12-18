@@ -1,0 +1,22 @@
+{
+  "id": "02-region-lock-buried",
+  "note": "Synthetic. Says remote at the top, US-only in the last paragraph.",
+  "text": "Remote Senior Backend Engineer at Ledgerline\n\nLedgerline builds reconciliation tools for finance teams. This is a remote role on our payments squad. You will design PostgreSQL schemas, write TypeScript services on NestJS, and run them on AWS.\n\nRequirements: 6+ years backend experience, deep PostgreSQL, TypeScript, NestJS, AWS, experience with payments.\nCompensation: $150,000 - $180,000 USD base plus equity.\n\nBenefits include health insurance and a home office budget.\n\nNote: due to payroll and tax requirements, we can only hire candidates located in the United States.",
+  "expected": {
+    "title": "Senior Backend Engineer",
+    "company": "Ledgerline",
+    "seniority": "senior",
+    "remote": "region-locked",
+    "regions": [
+      "United States"
+    ],
+    "stack": [
+      "PostgreSQL",
+      "TypeScript",
+      "NestJS",
+      "AWS"
+    ],
+    "salary": "$150,000 - $180,000 USD",
+    "redFlags": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "01-worldwide-no-salary",
+  "note": "Synthetic. Worldwide remote, no salary stated.",
+  "text": "Brightloom is a small team building scheduling software for dental clinics. We are hiring a Full-Stack Engineer to own features end to end.\n\nWhat you will do: build React and TypeScript screens, write Node.js APIs with Express, and keep our MongoDB data model sane as we grow. You will ship weekly and talk to customers once a month.\n\nYou have: 3+ years with React and TypeScript, solid Node.js, real MongoDB experience. Bonus if you have used Redis.\n\nWhere: fully remote, we hire anywhere in the world. Async first, one weekly call.\nHow to apply: send a short note and a link to something you built.",
+  "expected": {
+    "title": "Full-Stack Engineer",
+    "company": "Brightloom",
+    "seniority": "mid",
+    "remote": "worldwide",
+    "regions": [],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis"
+    ],
+    "salary": null,
+    "redFlags": []
+  }
+}

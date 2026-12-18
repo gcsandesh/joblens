@@ -1,0 +1,23 @@
+{
+  "id": "04-hybrid-no-company",
+  "note": "Synthetic. Recruiter post, company not named, hybrid.",
+  "text": "Our client, a fast growing logistics scale-up, is looking for a Lead Full Stack Developer to join their Berlin office on a hybrid basis (3 days in office).\n\nYou will lead a team of 5, set technical direction, and still write code daily in React, Node.js and GraphQL on top of PostgreSQL and Kubernetes.\n\nMust have 8+ years of experience and team lead experience. German is a plus.\nSalary: competitive.\n\nInterested? Send your CV and we will be in touch.",
+  "expected": {
+    "title": "Lead Full Stack Developer",
+    "company": null,
+    "seniority": "lead",
+    "remote": "hybrid",
+    "regions": [
+      "Berlin"
+    ],
+    "stack": [
+      "React",
+      "Node.js",
+      "GraphQL",
+      "PostgreSQL",
+      "Kubernetes"
+    ],
+    "salary": "competitive",
+    "redFlags": []
+  }
+}
