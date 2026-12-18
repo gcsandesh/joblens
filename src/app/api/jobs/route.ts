@@ -9,7 +9,7 @@ export async function GET() {
   const ownerId = await getOwnerId();
   if (!ownerId) return Response.json([]);
   const rows = await getDb()
-    .select({ id: jobs.id, parsed: jobs.parsed, fit: jobs.fit, status: jobs.status, createdAt: jobs.createdAt })
+    .select({ id: jobs.id, parsed: jobs.parsed, fit: jobs.fit, status: jobs.status, profileOverride: jobs.profileOverride, createdAt: jobs.createdAt })
     .from(jobs)
     .where(eq(jobs.ownerId, ownerId))
     .orderBy(desc(jobs.createdAt))

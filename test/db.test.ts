@@ -2,10 +2,11 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { MockLanguageModelV4 } from 'ai/test';
 import { makeDb } from '@/db/client';
-import { jobs, llmCalls } from '@/db/schema';
+import { jobs, llmCalls, profiles } from '@/db/schema';
 import { checkLimits } from '@/lib/rate-limit';
 import { mockModel } from '@/lib/mock-model';
 import { handleParse } from '@/server/handle-parse';
+import { saveProfile } from '@/server/profile';
 
 // Integration tests against a real Postgres. Skipped when DATABASE_URL is not set.
 const url = process.env.DATABASE_URL;
@@ -29,7 +30,8 @@ function failing(text: string, finish: 'stop' | 'length', output: number) {
 
 d('postgres', () => {
   beforeEach(async () => {
-    await db!.execute(sql`truncate jobs, llm_calls, rate_limits restart identity cascade`);
+    await db!.execute(sql`truncate jobs, llm_calls, rate_limits, profiles restart identity cascade`);
+    await saveProfile(db!, owner, { profile });
   });
   afterAll(async () => {
     await db!.$client.end();
@@ -50,7 +52,7 @@ d('postgres', () => {
   });
 
   it('happy path on Hydrogen saves the job and logs the call with a cost', async () => {
-    const r = await handleParse({ text, profile }, { ownerId: owner, ipHash: 'a' }, { db: db!, model: mockModel(), modelId: 'gemini-4-hydrogen' });
+    const r = await handleParse({ text }, { ownerId: owner, ipHash: 'a' }, { db: db!, model: mockModel(), modelId: 'gemini-4-hydrogen' });
     expect(r.status).toBe(200);
     if (r.status !== 200) return;
     expect(r.body.fit.score).toBe(10);
@@ -64,13 +66,13 @@ d('postgres', () => {
 
   it('rejects short posts with 400 before touching the model', async () => {
     const m = mockModel();
-    const r = await handleParse({ text: 'too short', profile }, { ownerId: owner, ipHash: 'a' }, { db: db!, model: m, modelId: 'mock' });
+    const r = await handleParse({ text: 'too short' }, { ownerId: owner, ipHash: 'a' }, { db: db!, model: m, modelId: 'mock' });
     expect(r.status).toBe(400);
     expect(m.doGenerateCalls).toHaveLength(0);
   });
 
   it('schema failure returns 422, logs a failed call, saves no job', async () => {
-    const r = await handleParse({ text, profile }, { ownerId: owner, ipHash: 'a' }, { db: db!, model: failing('not json', 'stop', 5), modelId: 'mock' });
+    const r = await handleParse({ text }, { ownerId: owner, ipHash: 'a' }, { db: db!, model: failing('not json', 'stop', 5), modelId: 'mock' });
     expect(r.status).toBe(422);
     expect(await db!.select().from(jobs)).toHaveLength(0);
     const [call] = await db!.select().from(llmCalls);
@@ -79,7 +81,7 @@ d('postgres', () => {
   });
 
   it('truncation returns 422, logs the burnt tokens and their cost, saves no job', async () => {
-    const r = await handleParse({ text, profile }, { ownerId: owner, ipHash: 'a' }, { db: db!, model: failing('{"title":"De', 'length', 16000), modelId: 'gemini-4-hydrogen' });
+    const r = await handleParse({ text }, { ownerId: owner, ipHash: 'a' }, { db: db!, model: failing('{"title":"De', 'length', 16000), modelId: 'gemini-4-hydrogen' });
     expect(r.status).toBe(422);
     expect(await db!.select().from(jobs)).toHaveLength(0);
     const [call] = await db!.select().from(llmCalls);
@@ -91,8 +93,8 @@ d('postgres', () => {
   it('11th request from one IP in the window gets 429 with Retry-After, and the model is not called', async () => {
     const m = mockModel();
     const deps = { db: db!, model: m, modelId: 'mock', now: () => 1_000 };
-    for (let i = 0; i < 10; i++) expect((await handleParse({ text, profile }, { ownerId: owner, ipHash: 'same' }, deps)).status).toBe(200);
-    const r = await handleParse({ text, profile }, { ownerId: owner, ipHash: 'same' }, deps);
+    for (let i = 0; i < 10; i++) expect((await handleParse({ text }, { ownerId: owner, ipHash: 'same' }, deps)).status).toBe(200);
+    const r = await handleParse({ text }, { ownerId: owner, ipHash: 'same' }, deps);
     expect(r.status).toBe(429);
     if (r.status === 429) expect(r.retryAfterSec).toBeGreaterThan(0);
     expect(m.doGenerateCalls).toHaveLength(10);

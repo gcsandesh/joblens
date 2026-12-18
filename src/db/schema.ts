@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 import { bigint, boolean, integer, jsonb, numeric, pgTable, primaryKey, text, timestamp, uuid, index } from 'drizzle-orm/pg-core';
-import type { Job } from '@/lib/schemas';
+import type { Job, Profile } from '@/lib/schemas';
 import type { Fit } from '@/lib/fit';
 
 export const jobs = pgTable(
@@ -11,6 +11,8 @@ export const jobs = pgTable(
     rawText: text('raw_text').notNull(),
     parsed: jsonb('parsed').$type<Job>().notNull(),
     fit: jsonb('fit').$type<Fit>().notNull(),
+    // Set when the user tweaked their profile for this one job. Null means the saved profile applies.
+    profileOverride: jsonb('profile_override').$type<Profile>(),
     status: text('status', { enum: ['saved', 'applied', 'interview', 'rejected'] }).notNull().default('saved'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -40,3 +42,12 @@ export const rateLimits = pgTable(
   },
   (t) => [primaryKey({ columns: [t.key, t.window] })],
 );
+
+// One saved profile per owner (the anonymous cookie id until there is a login).
+// Every new parse scores against it unless the job has its own override.
+export const profiles = pgTable('profiles', {
+  ownerId: text('owner_id').primaryKey(),
+  profile: jsonb('profile').$type<Profile>().notNull(),
+  source: text('source', { enum: ['manual', 'cv'] }).notNull().default('manual'),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});

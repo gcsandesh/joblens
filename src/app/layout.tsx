@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         <main>{children}</main>
         <footer>
-          Demo on the Gemini free tier: Google may use what you paste to improve its products. Do not paste private text.
+          Runs on the Gemini free tier: Google may use what you paste or upload to improve its products. Do not paste private text. CVs are read once and never stored here.
         </footer>
       </body>
     </html>

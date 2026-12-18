@@ -38,3 +38,11 @@ export function parseLimits(ipHash: string): Limit[] {
     { key: 'global:parse', max: 200, windowMs: 24 * 60 * 60_000 },
   ];
 }
+
+// CV reads are heavier (a whole PDF) and rarer, so tighter caps.
+export function cvLimits(ipHash: string): Limit[] {
+  return [
+    { key: `cv:${ipHash}`, max: 3, windowMs: 60 * 60_000 },
+    { key: 'global:cv', max: 50, windowMs: 24 * 60 * 60_000 },
+  ];
+}

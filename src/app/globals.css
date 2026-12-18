@@ -35,3 +35,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 td, th { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
 details summary { cursor: pointer; color: var(--muted); }
+.button-like { display: inline-block; background: var(--accent); color: var(--bg); border-radius: 8px; padding: 10px 16px; cursor: pointer; white-space: nowrap; }
+button.secondary { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+details.sub { margin-top: 8px; }
+details.sub[open] { border-top: 1px solid var(--line); padding-top: 8px; }
+label.muted { display: block; margin-top: 10px; margin-bottom: 4px; }

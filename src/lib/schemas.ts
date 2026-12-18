@@ -37,6 +37,32 @@ export const MAX_POST_CHARS = 12_000;
 
 export const ParseRequestSchema = z.object({
   text: z.string().trim().min(MIN_POST_CHARS).max(MAX_POST_CHARS),
-  profile: ProfileSchema,
+  // Optional one-off profile for this job only. Without it the saved profile is used.
+  override: ProfileSchema.optional(),
 });
 export type ParseRequest = z.infer<typeof ParseRequestSchema>;
+
+export const SaveProfileSchema = z.object({
+  profile: ProfileSchema,
+  source: z.enum(['manual', 'cv']).default('manual'),
+});
+
+export const JobOverrideSchema = z.object({ override: ProfileSchema.nullable() });
+
+// What the model reads from a CV. Facts only; the user confirms before anything is saved.
+export const CvExtractSchema = z.object({
+  skills: z
+    .array(z.string())
+    .max(40)
+    .describe('Technologies, languages, frameworks and tools the CV shows the person using, normalised, e.g. "PostgreSQL". No soft skills.'),
+  years: z
+    .number()
+    .min(0)
+    .max(50)
+    .nullable()
+    .describe('Full-time professional years in software, worked out from the dated roles. Exclude study and internships. Null if dates are missing.'),
+  country: z.string().nullable().describe('Country the person lives in, as written on the CV. Null if not stated.'),
+});
+export type CvExtract = z.infer<typeof CvExtractSchema>;
+
+export const MAX_CV_BYTES = 3 * 1024 * 1024;
